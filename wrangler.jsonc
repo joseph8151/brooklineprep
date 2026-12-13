@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers (정적 자원) 배포 설정
+  // Workers Builds: 빌드 명령 `npm run build`, 배포 명령 `npx wrangler deploy`
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brooklineprep",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    // wrangler deploy 전에 정적 사이트를 빌드 (대시보드에 빌드 명령이 비어 있어도 동작)
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

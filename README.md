@@ -49,9 +49,25 @@ npm run build    # 정적 빌드 → out/ 폴더 생성
 
 ---
 
-## Cloudflare Pages 배포
+## Cloudflare 배포
 
-### 1. 프로젝트 만들기
+이 저장소는 **Cloudflare Workers(정적 자원)** 와 **Cloudflare Pages** 둘 다로 배포할 수 있습니다.
+
+### A. Workers로 배포 (현재 연결된 방식)
+`wrangler.jsonc`에 설정이 들어 있어 별도 설정 없이 동작합니다.
+
+| 항목 | 값 |
+|---|---|
+| Production branch | `main` |
+| Build command | 비워 두거나 `npm run build` |
+| Deploy command | `npx wrangler deploy` (기본값) |
+| Root directory | `/` |
+
+`wrangler deploy`가 `npm run build`를 먼저 실행한 뒤 `out/` 폴더를 정적 사이트로 올립니다. Worker 이름은 대시보드의 이름과 같아야 합니다 (`wrangler.jsonc`의 `name: "brooklineprep"`). 이름을 바꿨다면 두 곳을 같이 바꿔 주세요.
+
+### B. Pages로 배포
+
+#### 1. 프로젝트 만들기
 1. GitHub에 이 저장소를 올립니다.
 2. Cloudflare 대시보드 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → 저장소 선택
 3. 빌드 설정:
@@ -68,13 +84,13 @@ npm run build    # 정적 빌드 → out/ 폴더 생성
 
 `public/_headers` 파일이 정적 자원(`/_next/static/*`)에 장기 캐시 헤더를 설정합니다.
 
-### 2. 도메인 연결
-1. Pages 프로젝트 → **Custom domains** → **Set up a custom domain** → `www.도메인` 입력
+### 도메인 연결
+1. Worker → **Settings → Domains & Routes → Add → Custom domain** (Pages라면 **Custom domains → Set up a custom domain**) → `www.도메인` 입력
 2. 도메인이 Cloudflare에 등록되어 있으면 DNS가 자동 설정됩니다. 다른 곳(가비아 등)에서 관리 중이면 안내되는 `CNAME` 레코드(`www` → `<프로젝트명>.pages.dev`)를 그 DNS에 추가합니다.
 3. 루트 도메인(`도메인.com`)도 쓰려면 같이 추가하고, **Rules → Redirect Rules**로 `www`로 리다이렉트하는 것을 권장합니다.
 4. `src/config/site.ts`의 `domain`을 실제 주소(예: `https://www.brooklineprep.co.kr`)로 바꾼 뒤 다시 배포합니다.
 
-### 3. 네이버 서치어드바이저 등록
+### 네이버 서치어드바이저 등록
 1. https://searchadvisor.naver.com 접속 → 네이버 로그인 → **웹마스터 도구**
 2. **사이트 등록**에 `https://www.도메인` 입력
 3. 소유 확인 방법에서 **HTML 태그**를 선택 → 표시되는 `<meta name="naver-site-verification" content="XXXX">`의 **`content` 값(XXXX)만** 복사
