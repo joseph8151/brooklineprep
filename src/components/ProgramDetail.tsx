@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Blocks, CheckCircle2, Hand, Info, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, Blocks, CheckCircle2, Hand, Info, MessageCircle, Star, CornerDownRight } from "lucide-react";
+import FaqAccordion from "./FaqAccordion";
 import { formatRange, site } from "@/config/site";
 import { accentBar, programs, type Program } from "@/content/programs";
 import PageHero from "./PageHero";
@@ -45,9 +46,28 @@ export default function ProgramDetail({ program }: { program: Program }) {
         </div>
       </section>
 
+      {/* 흔한 어려움 → 해결 */}
+      <section className="navy-panel section">
+        <div className="container-x">
+          <SectionTitle dark eyebrow="Common Challenges" title="이런 어려움, 이렇게 풀어갑니다" />
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {program.challenges.map((c) => (
+              <li key={c.problem} className="card-dark reveal flex flex-col p-7">
+                <p className="text-xs font-semibold tracking-[0.2em] text-gold-light uppercase">Challenge</p>
+                <h3 className="mt-3 font-serif text-lg leading-snug font-bold text-white">&ldquo;{c.problem}&rdquo;</h3>
+                <p className="mt-6 flex gap-2 border-t border-white/10 pt-5 text-[15px] text-white/80">
+                  <CornerDownRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-gold-light" />
+                  {c.solution}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* 킨더 · 저학년 */}
       {program.earlyYears && (
-        <section className="section pt-0 md:pt-0">
+        <section className="section">
           <div className="container-x">
             <div className="rounded-3xl bg-butter p-7 md:p-12">
               <p className="eyebrow">Early Years · K–G2</p>
@@ -74,7 +94,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       )}
 
       {/* 과정표 */}
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Curriculum" title={program.courses.caption} />
           <div className="mt-10 overflow-x-auto rounded-2xl border border-gold/30 bg-white">
@@ -127,7 +147,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       </section>
 
       {/* 수업료 */}
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle
             eyebrow="Tuition"
@@ -143,8 +163,16 @@ export default function ProgramDetail({ program }: { program: Program }) {
         </div>
       </section>
 
-      {/* 다른 프로그램 */}
+      {/* 트랙 FAQ */}
       <section className="section">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionTitle eyebrow="FAQ" title={`${program.track} 자주 묻는 질문`} />
+          <FaqAccordion items={program.faqs} />
+        </div>
+      </section>
+
+      {/* 다른 프로그램 */}
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Other Programs" title="다른 프로그램" />
           <ul className="mt-10 grid gap-5 md:grid-cols-3">

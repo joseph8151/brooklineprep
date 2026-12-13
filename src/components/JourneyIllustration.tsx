@@ -13,7 +13,7 @@ const stops = [
 export default function JourneyIllustration({ className = "" }: { className?: string }) {
   const serif = "'Cormorant Garamond', Georgia, serif";
   return (
-    <svg viewBox="0 0 420 400" className={className} role="img" aria-labelledby="journey-title" fill="none">
+    <svg viewBox="0 0 420 400" className={className} role="img" aria-labelledby="journey-title" fill="none" style={{ fontFeatureSettings: "\"lnum\" 1" }}>
       <title id="journey-title">킨더(K)부터 Grade 1, 5, 8, 12를 거쳐 AP까지 이어지는 학습 성장 경로</title>
 
       {/* 배경 원 */}

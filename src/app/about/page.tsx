@@ -66,7 +66,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Core Values" title="네 가지 약속" align="center" />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -111,7 +111,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle
             eyebrow="Tutor Levels"
@@ -155,7 +155,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Why Brookline" title="브룩라인 프렙의 관리 시스템" align="center" />
           <div className="mt-12">

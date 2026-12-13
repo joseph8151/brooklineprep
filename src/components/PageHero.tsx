@@ -16,7 +16,19 @@ type Props = {
 export default function PageHero({ eyebrow, title, description, crumbs = [], children }: Props) {
   return (
     <section className="light-panel border-b border-gold/20">
-      <HeroShapes className="pointer-events-none absolute top-1/2 right-[-40px] hidden h-[340px] -translate-y-1/2 opacity-90 md:block lg:right-[4%]" />
+      {/* 에디토리얼 외곽선 글자 + 아치 프레임 */}
+      <p
+        aria-hidden="true"
+        className="outline-word pointer-events-none absolute right-[-0.04em] bottom-[-0.12em] hidden text-[150px] whitespace-nowrap opacity-70 md:block lg:text-[200px]"
+      >
+        {eyebrow.split(/[·—]/)[0].trim()}
+      </p>
+      <div aria-hidden="true" className="pointer-events-none absolute top-1/2 right-[6%] hidden -translate-y-1/2 lg:block">
+        <div className="arch absolute -inset-3 border border-gold/30" />
+        <div className="arch relative flex h-[320px] w-[270px] items-end justify-center overflow-hidden border border-gold/60 bg-gradient-to-b from-white to-cream">
+          <HeroShapes className="h-[300px] w-[318px] translate-x-[-12px]" />
+        </div>
+      </div>
       <div className="container-x relative py-14 md:py-20">
         {crumbs.length > 0 && (
           <nav aria-label="현재 위치" className="mb-7 text-xs text-muted">

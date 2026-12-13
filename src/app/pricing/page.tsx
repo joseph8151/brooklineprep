@@ -31,7 +31,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Good to Know" title="함께 확인해 주세요" />
           <ul className="mt-10 grid gap-3 md:grid-cols-2">

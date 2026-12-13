@@ -72,7 +72,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <div>
             <SectionTitle eyebrow="Helpful Details" title="문자로 남겨주시면 좋은 정보" />

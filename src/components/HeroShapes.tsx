@@ -1,7 +1,7 @@
 /** 하위 페이지 히어로 장식 — 블록 · 원 · 별 · 삼각형 (저학년부터 고학년까지 아우르는 부드러운 도형) */
 export default function HeroShapes({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 360 340" className={className} aria-hidden="true" focusable="false" fill="none">
+    <svg viewBox="0 0 360 340" className={className} aria-hidden="true" focusable="false" fill="none" style={{ fontFeatureSettings: "\"lnum\" 1" }}>
       <circle cx="220" cy="170" r="128" fill="#F6EFDC" />
       <circle cx="220" cy="170" r="128" stroke="#C5A35A" strokeOpacity="0.5" strokeDasharray="2 7" />
       {/* 쌓기 블록 */}

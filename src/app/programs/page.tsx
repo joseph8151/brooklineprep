@@ -46,7 +46,7 @@ export default function ProgramsPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Which Track?" title="어떤 트랙이 맞을까요?" />
           <dl className="mt-10 divide-y divide-gold/30 border-y border-gold/30">

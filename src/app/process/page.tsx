@@ -39,7 +39,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x grid items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
           <SectionTitle
             eyebrow="Monthly Report"

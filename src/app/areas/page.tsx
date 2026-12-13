@@ -97,7 +97,7 @@ export default function AreasPage() {
         </div>
       </section>
 
-      <section className="section bg-cream/60">
+      <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle
             eyebrow="Ask Us"
