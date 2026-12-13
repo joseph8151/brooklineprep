@@ -60,7 +60,7 @@ export default function Header() {
           <CallLink className="btn-primary hidden !min-h-11 !px-5 md:inline-flex" />
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-[6px] text-navy xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-[10px] text-navy xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "메뉴 닫기" : "메뉴 열기"}

@@ -8,7 +8,7 @@ export default function PriceTable({ table, headingLevel = "h3" }: { table: Pric
         <span className="font-display text-gold-dark">{table.title}</span>
         <span className="ml-2 text-base font-semibold text-ink">{table.subtitle}</span>
       </H>
-      <div className="mt-4 overflow-x-auto rounded-[6px] border border-gold/30 bg-white">
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-gold/30 bg-white">
         <table className="data-table min-w-[520px]">
           <caption className="sr-only">
             {table.title} {table.subtitle} 수업료 (1시간 기준, 단위: 원)

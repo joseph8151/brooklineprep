@@ -14,7 +14,7 @@ import RevealObserver from "@/components/RevealObserver";
 import { site } from "@/config/site";
 
 const description =
-  "국제학교 수학 · 물리 · 과학부터 AP · IB · IGCSE, 사고력 수학 레벨테스트까지. 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 수업 · 전국 화상 수업.";
+  "킨더 · Grade 1부터 국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 사고력 수학 레벨테스트까지. 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 수업 · 전국 화상 수업.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   applicationName: site.brand.ko,
   keywords: [
     "국제학교 수학 과외",
+    "국제학교 킨더 수학",
+    "킨더 영어 수학 과외",
     "AP 미적분 과외",
     "IB 수학 과외",
     "IGCSE 과외",

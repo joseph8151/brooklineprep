@@ -20,6 +20,8 @@ export type Program = {
   audience: string[];
   courses: CourseTable;
   methods: { title: string; body: string }[];
+  /** 킨더 · 저학년 수업 방식 안내 (Track A) */
+  earlyYears?: { title: string; intro: string; points: { title: string; body: string }[] };
   disclaimer?: string;
 };
 
@@ -29,18 +31,19 @@ export const programs: Program[] = [
     track: "Track A",
     name: "US Curriculum Math & Science",
     nameKo: "US 커리큘럼 수학 · 과학 (K–12)",
-    summary: "K–12 국제학교 수학 · 과학",
+    summary: "킨더 · Grade 1부터 Grade 12까지 국제학교 수학 · 과학",
     accent: "navy",
     priceTableId: "us",
     seo: {
-      title: "국제학교 수학 · 과학 과외 (US 커리큘럼 K–12)",
+      title: "국제학교 수학 · 과학 과외 (킨더 · US 커리큘럼 K–12)",
       description:
-        "국제학교 · 미국 커리큘럼 K–12 수학 · 과학 1:1 과외. Grade 1부터 Calculus · Physics까지 영어 수업 내용을 정확히 이해하도록 돕습니다. 강남 · 서초 · 송파 방문, 전국 화상.",
+        "국제학교 · 미국 커리큘럼 K–12 수학 · 과학 1:1 과외. 킨더 · Grade 1부터 Calculus · Physics까지 영어 수업 내용을 정확히 이해하도록 돕습니다. 강남 · 서초 · 송파 방문, 전국 화상.",
     },
     intro:
       "미국식 수학 · 과학은 개념을 영어로 설명하고, 풀이 과정을 글로 쓰는 힘을 중요하게 봅니다. 학교 진도와 과제에 맞춰 개념 이해부터 영어 수학 · 과학 용어까지 함께 잡아 드립니다.",
     audience: [
-      "국제학교 · 외국인학교에 재학 중인 K–Grade 12 학생",
+      "국제학교 · 외국인학교에 재학 중인 킨더(K) ~ Grade 12 학생",
+      "영어로 수학을 처음 배우기 시작하는 킨더 · Grade 1 학생",
       "해외에서 귀국해 미국식 수업에 공백이 생긴 학생",
       "영어로 진행되는 수학 · 과학 수업 내용을 따라가기 어려운 학생",
       "학교 시험 · 과제 · 프로젝트를 꼼꼼하게 관리받고 싶은 학생",
@@ -65,6 +68,17 @@ export const programs: Program[] = [
       { title: "풀이 과정 쓰기", body: "답만이 아니라 풀이와 근거를 영어로 쓰는 연습을 함께 합니다." },
       { title: "월간 리포트", body: "매달 진도 · 강점 · 보완점 · 다음 목표를 정리해 보내드립니다." },
     ],
+    earlyYears: {
+      title: "킨더 · Grade 1–2는 이렇게 수업합니다",
+      intro:
+        "어린 학생에게 첫 수학 수업은 '수학이 재미있다'는 경험이 가장 중요합니다. 아이의 집중 시간과 속도에 맞춰 차분하고 따뜻하게 진행합니다.",
+      points: [
+        { title: "짧은 활동 단위", body: "회당 60분 수업을 아이의 집중 시간에 맞춰 여러 개의 짧은 활동으로 나눠 구성합니다." },
+        { title: "손으로 만지는 수학", body: "블록 · 카드 같은 교구로 수와 도형을 직접 만지고 옮기며 개념을 익힙니다." },
+        { title: "영어 수학 표현", body: "count, more · less, add, shapes처럼 학교 수업에서 쓰는 표현을 자연스럽게 말해 봅니다." },
+        { title: "칭찬과 작은 성공", body: "작은 목표를 하나씩 해내며 자신감을 쌓고, 변화는 월간 리포트로 학부모님께 전해 드립니다." },
+      ],
+    },
   },
   {
     slug: "us-advanced",

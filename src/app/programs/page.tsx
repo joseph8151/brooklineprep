@@ -14,6 +14,7 @@ export const metadata = pageMeta({
 });
 
 const guide = [
+  { q: "킨더 · Grade 1, 영어로 배우는 첫 수학을 시작한다면", a: "Track A · US 커리큘럼" },
   { q: "국제학교 · 미국식 학교 수업을 따라가고 싶다면", a: "Track A · US 커리큘럼" },
   { q: "다음 코스 선행, AMC · SAT Math를 준비한다면", a: "Track A+ · 미국 교과 확장" },
   { q: "AP · IB · IGCSE 시험과 IA를 준비한다면", a: "Track B · AP · IB · IGCSE" },
@@ -25,7 +26,7 @@ export default function ProgramsPage() {
     <>
       <PageHero
         eyebrow="Programs"
-        title="From Grade 1 to AP — 4가지 트랙"
+        title="킨더부터 AP까지, 4가지 트랙"
         description="아이의 학교 · 과정 · 목표에 맞는 트랙을 고르고, 상담을 통해 꼭 맞는 선생님을 연결해 드립니다."
         crumbs={[{ href: "/programs/", label: "프로그램" }]}
       />

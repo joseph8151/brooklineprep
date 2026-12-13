@@ -11,20 +11,21 @@ import WhyGrid from "@/components/WhyGrid";
 import Timeline from "@/components/Timeline";
 import BlogCards from "@/components/BlogCards";
 import CtaBanner from "@/components/CtaBanner";
-import LinePattern from "@/components/LinePattern";
+import JourneyIllustration from "@/components/JourneyIllustration";
+import GradeBands from "@/components/GradeBands";
 import { CallLink, SmsLink } from "@/components/ContactLinks";
 
 export const metadata = pageMeta({
   title: `${site.brand.ko} | 강남 국제학교 수학 · 과학 · AP · IB · IGCSE 1:1 과외`,
   description:
-    "국제학교 수학 · 물리 · 과학부터 AP · IB · IGCSE, 소마 · 필즈 · 황소 사고력 수학 레벨테스트까지. 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 · 전국 화상.",
+    "킨더 · Grade 1부터 국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 소마 · 필즈 · 황소 사고력 수학 레벨테스트까지. 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 · 전국 화상.",
   path: "/",
   absolute: true,
 });
 
 const stats = [
   { value: "3 Tracks", label: "US K–12 · AP/IB/IGCSE · 레벨테스트" },
-  { value: "K–12", label: "Grade 1부터 AP까지" },
+  { value: "K–12", label: "킨더부터 Grade 12까지" },
   { value: "1 : 1", label: "방문 · 화상 맞춤 수업" },
   { value: "Monthly Report", label: "매달 학습 리포트" },
 ];
@@ -36,7 +37,7 @@ export default function HomePage() {
     <>
       {/* ① 히어로 */}
       <section className="navy-panel watermark-b">
-        <div className="container-x grid items-center gap-10 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr]">
+        <div className="container-x grid items-center gap-10 py-14 md:py-28 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="eyebrow-dark">Premium 1:1 Tutoring · Gangnam</p>
             <h1 className="mt-5 font-display text-[46px] leading-[1.05] font-semibold text-white sm:text-[60px] md:text-[76px]">
@@ -45,16 +46,31 @@ export default function HomePage() {
             </h1>
             <span className="gold-rule mt-7" aria-hidden="true" />
             <p className="mt-7 max-w-xl text-[16px] text-white/85 md:text-[18px]">
-              국제학교 수학 · 물리 · 과학부터 AP · IB · IGCSE, 사고력 수학 레벨테스트까지.
+              킨더 · Grade 1의 첫 수학부터 국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 사고력 수학 레벨테스트까지.
               <br className="hidden md:block" /> 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <CallLink className="btn-on-dark" />
               <SmsLink className="btn-outline-on-dark" />
             </div>
-            <p className="mt-6 text-sm text-white/70">강남 · 서초 · 송파 방문 수업 · 전국 화상 수업</p>
+            <p className="mt-6 text-sm text-white/75">강남 · 서초 · 송파 방문 수업 · 전국 화상 수업</p>
+            {/* 모바일: 학년 경로 요약 */}
+            <ol aria-label="수업 학년" className="mt-7 flex flex-wrap items-center gap-1.5 lg:hidden">
+              {["K", "G1", "G5", "G8", "G12", "AP"].map((g, i, arr) => (
+                <li key={g} className="flex items-center gap-1.5">
+                  <span
+                    className={`flex h-8 min-w-8 items-center justify-center rounded-full px-2 font-display text-[15px] font-semibold ${
+                      i === 0 || i === arr.length - 1 ? "bg-gold text-navy" : "border border-gold/60 text-gold-light"
+                    }`}
+                  >
+                    {g}
+                  </span>
+                  {i < arr.length - 1 && <span aria-hidden="true" className="h-px w-2.5 bg-gold/60" />}
+                </li>
+              ))}
+            </ol>
           </div>
-          <LinePattern className="mx-auto hidden w-full max-w-[380px] lg:block" />
+          <JourneyIllustration className="mx-auto hidden w-full max-w-[440px] lg:block" />
         </div>
       </section>
 
@@ -62,6 +78,20 @@ export default function HomePage() {
       <section aria-label="브룩라인 프렙 한눈에 보기" className="bg-ivory">
         <div className="container-x py-10 md:py-14">
           <StatStrip stats={stats} />
+        </div>
+      </section>
+
+      {/* ②-1 학년별 단계 — 킨더부터 AP까지 */}
+      <section className="section pt-6 md:pt-10">
+        <div className="container-x">
+          <SectionTitle
+            eyebrow="Every Stage"
+            title={<>킨더부터 AP까지, 학년에 맞춰 함께합니다</>}
+            description="처음 수학을 만나는 킨더 · Grade 1부터 대학 진학을 앞둔 AP까지. 아이의 지금 단계에 맞는 선생님과 수업 방식을 찾아드립니다."
+          />
+          <div className="mt-12">
+            <GradeBands />
+          </div>
         </div>
       </section>
 

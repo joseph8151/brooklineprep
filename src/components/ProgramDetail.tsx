@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Info } from "lucide-react";
+import { ArrowRight, Blocks, CheckCircle2, Hand, Info, MessageCircle, Star } from "lucide-react";
 import { formatRange, site } from "@/config/site";
 import { accentBar, programs, type Program } from "@/content/programs";
 import PageHero from "./PageHero";
@@ -25,8 +25,8 @@ export default function ProgramDetail({ program }: { program: Program }) {
         ]}
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <CallLink className="btn-on-dark" />
-          <SmsLink className="btn-outline-on-dark" />
+          <CallLink className="btn-primary" />
+          <SmsLink className="btn-secondary bg-white" />
         </div>
       </PageHero>
 
@@ -45,11 +45,39 @@ export default function ProgramDetail({ program }: { program: Program }) {
         </div>
       </section>
 
+      {/* 킨더 · 저학년 */}
+      {program.earlyYears && (
+        <section className="section pt-0 md:pt-0">
+          <div className="container-x">
+            <div className="rounded-3xl bg-butter p-7 md:p-12">
+              <p className="eyebrow">Early Years · K–G2</p>
+              <h2 className="mt-3 text-[24px] font-bold text-navy md:text-[30px]">{program.earlyYears.title}</h2>
+              <span className="gold-rule mt-5" aria-hidden="true" />
+              <p className="mt-5 max-w-2xl text-ink">{program.earlyYears.intro}</p>
+              <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {program.earlyYears.points.map((pt, i) => {
+                  const Icon = [Blocks, Hand, MessageCircle, Star][i % 4];
+                  return (
+                    <li key={pt.title} className="reveal rounded-2xl bg-white p-6 shadow-[0_8px_24px_-18px_rgba(11,26,51,0.35)]">
+                      <span className="flex size-11 items-center justify-center rounded-2xl bg-cream text-navy">
+                        <Icon aria-hidden="true" className="size-5" />
+                      </span>
+                      <h3 className="mt-4 font-bold text-navy">{pt.title}</h3>
+                      <p className="mt-2 text-[15px] text-muted">{pt.body}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 과정표 */}
       <section className="section bg-cream/60">
         <div className="container-x">
           <SectionTitle eyebrow="Curriculum" title={program.courses.caption} />
-          <div className="mt-10 overflow-x-auto rounded-[6px] border border-gold/30 bg-white">
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-gold/30 bg-white">
             <table className="data-table min-w-[560px]">
               <caption className="sr-only">
                 {program.nameKo} {program.courses.caption}

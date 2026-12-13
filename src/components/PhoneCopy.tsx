@@ -41,7 +41,7 @@ export default function PhoneCopy({ dark = false }: { dark?: boolean }) {
       >
         <span className={numberCls}>{site.phone}</span>
         <span
-          className={`inline-flex items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-sm font-medium transition-colors ${
+          className={`inline-flex items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-sm font-medium transition-colors ${
             dark
               ? "border-gold/60 text-gold-light group-hover:bg-white/5"
               : "border-gold text-navy group-hover:bg-cream"

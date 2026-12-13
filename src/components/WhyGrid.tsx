@@ -2,6 +2,7 @@ import { FileText, Puzzle, RefreshCw, ShieldCheck } from "lucide-react";
 import { whyBrookline } from "@/content/common";
 
 const icons = { ShieldCheck, Puzzle, FileText, RefreshCw };
+const tints = ["bg-sky", "bg-butter", "bg-blush", "bg-cream"];
 
 export default function WhyGrid() {
   return (
@@ -11,7 +12,7 @@ export default function WhyGrid() {
         return (
           <li key={w.title} className="card reveal relative p-6 md:p-7">
             <div className="flex items-center justify-between">
-              <span className="flex size-12 items-center justify-center rounded-full bg-cream text-navy">
+              <span className={`flex size-12 items-center justify-center rounded-2xl text-navy ${tints[i % tints.length]}`}>
                 <Icon aria-hidden="true" className="size-6" />
               </span>
               <span aria-hidden="true" className="font-display text-3xl font-semibold text-gold">
