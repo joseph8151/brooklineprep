@@ -9,6 +9,7 @@ import StatStrip from "@/components/StatStrip";
 import Timeline from "@/components/Timeline";
 import BlogCards from "@/components/BlogCards";
 import CtaBanner from "@/components/CtaBanner";
+import DirectorProfile from "@/components/DirectorProfile";
 import CourseLadder from "@/components/CourseLadder";
 import GradeBands from "@/components/GradeBands";
 import PainPoints from "@/components/PainPoints";
@@ -19,7 +20,7 @@ import { CallLink, SmsLink } from "@/components/ContactLinks";
 export const metadata = pageMeta({
   title: `${site.brand.ko} | 강남 국제학교 수학 · 과학 · AP · IB · IGCSE 1:1 과외`,
   description:
-    "킨더 · Grade 1부터 국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 소마 · 필즈 · 황소 사고력 수학 레벨테스트까지. 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 · 전국 화상.",
+    "킨더 · Grade 1부터 국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 소마 · 필즈 · 황소 사고력 수학 레벨테스트까지. 미국 위스콘신 대학교 물리학과 출신 원장이 운영하며, 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 · 전국 화상.",
   path: "/",
   absolute: true,
 });
@@ -55,6 +56,10 @@ export default function HomePage() {
               국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 사고력 수학 레벨테스트까지. 검증된 선생님이 방문 또는 화상으로
               1:1 수업하고, 전담 매니저가 매달 진행 상황을 확인합니다.
             </p>
+            <p className="mt-7 flex items-center gap-3 text-[14px] font-semibold text-gold-light">
+              <span aria-hidden className="h-px w-8 bg-gold" />
+              원장 · {site.director.schoolEn}, {site.director.majorEn}
+            </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <CallLink className="btn-on-dark" />
               <SmsLink className="btn-outline-on-dark" />
@@ -68,6 +73,30 @@ export default function HomePage() {
       <section aria-label="브룩라인 프렙 한눈에 보기" className="rule-b">
         <div className="container-x">
           <StatStrip stats={stats} />
+        </div>
+      </section>
+
+      {/* 원장 소개 */}
+      <section className="section">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <div className="reveal">
+            <SectionTitle
+              eyebrow="Led by a Physicist"
+              title={`${site.director.schoolKo} ${site.director.majorKo} 출신 원장이 운영합니다`}
+            />
+            <div className="prose-ko mt-8 text-[16px] leading-[1.9] md:text-[17px]">
+              <p>
+                물리학은 수학을 언어로 쓰는 학문입니다. 공식을 외우는 대신 <strong className="font-semibold text-navy">왜 그렇게 되는지 설명하고, 영어로 풀어내는</strong> 미국식 수업을 직접 공부한 원장이 그 기준으로 브룩라인 프렙을 운영합니다.
+              </p>
+              <p>
+                국제학교 수학 · 물리 · 과학에서 아이들이 막히는 지점은 계산보다 개념과 표현인 경우가 많습니다. 그래서 선생님을 고를 때도 &lsquo;얼마나 잘 아는가&rsquo;보다 &lsquo;얼마나 잘 설명하는가&rsquo;를 먼저 봅니다.
+              </p>
+            </div>
+            <Link href="/about/" className="text-link mt-8 inline-block">원장 · 브랜드 소개 보기</Link>
+          </div>
+          <div className="reveal">
+            <DirectorProfile />
+          </div>
         </div>
       </section>
 

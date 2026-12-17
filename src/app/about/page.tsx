@@ -1,4 +1,6 @@
+import { site } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
+import DirectorProfile from "@/components/DirectorProfile";
 import PageHero from "@/components/PageHero";
 import SectionTitle from "@/components/SectionTitle";
 import WhyGrid from "@/components/WhyGrid";
@@ -60,6 +62,20 @@ export default function AboutPage() {
               브룩라인 프렙은 <strong className="font-semibold text-navy">검증 · 매칭 · 관리</strong>가 갖춰진 프리미엄
               튜터링으로 이 고민을 해결합니다. 킨더의 첫 수학부터 AP까지, 아이의 과정과 목표에 맞는 선생님을 연결하고
               매달 진행 상황을 확인합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section navy-panel">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <DirectorProfile dark />
+          <div className="text-[16px] leading-[1.9] text-white/80 md:text-[17px] lg:pt-12">
+            <h2 className="font-serif text-[26px] leading-snug font-bold text-white md:text-[32px]">
+              {site.director.schoolKo} {site.director.majorKo}를 졸업한 원장이 직접 운영하는 튜터링입니다.
+            </h2>
+            <p className="mt-6">
+              미국 대학에서 물리학을 공부하며 익힌 것은 공식보다 &lsquo;개념을 설명하는 힘&rsquo;이었습니다. 브룩라인 프렙은 그 경험을 기준으로 선생님을 검증하고, 아이에게 맞는 수업 방식을 함께 고민합니다.
             </p>
           </div>
         </div>

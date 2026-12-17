@@ -34,6 +34,16 @@ export const site = {
     established: "2026",
   },
 
+  /** 원장 프로필 — 학력 외 경력은 사실인 것만 추가하세요 */
+  director: {
+    title: "원장",
+    name: "", // TODO: 원장님 성함 (비워 두면 '원장'으로만 표시)
+    schoolKo: "미국 위스콘신 대학교",
+    schoolEn: "University of Wisconsin",
+    majorKo: "물리학과",
+    majorEn: "Physics",
+  },
+
   domain: "https://www.example.com", // TODO: 실제 도메인 (끝에 / 없이)
 
   phone: "010-0000-0000", // TODO: 대표 휴대폰 번호

@@ -15,7 +15,10 @@ export default function JsonLd() {
     image: `${site.domain}/og.png`,
     telephone: phoneDigits().startsWith("0") ? `+82-${phoneDigits().slice(1)}` : phoneDigits(),
     description:
-      "국제학교 · 해외 커리큘럼 학생을 위한 프리미엄 1:1 튜터링. 킨더부터 미국 커리큘럼 수학 · 과학(K–12), AP · IB · IGCSE, 사고력 수학 레벨테스트 대비. 방문 · 화상 수업.",
+      "국제학교 · 해외 커리큘럼 학생을 위한 프리미엄 1:1 튜터링. 킨더부터 미국 커리큘럼 수학 · 과학(K–12), AP · IB · IGCSE, 사고력 수학 레벨테스트 대비. 방문 · 화상 수업. 미국 위스콘신 대학교 물리학과 출신 원장 운영.",
+    ...(site.director.name
+      ? { founder: { "@type": "Person", name: site.director.name, alumniOf: { "@type": "CollegeOrUniversity", name: site.director.schoolEn } } }
+      : {}),
     areaServed: [
       ...areas.map((name) => ({ "@type": "Place", name })),
       { "@type": "Country", name: "대한민국" },

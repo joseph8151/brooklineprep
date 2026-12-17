@@ -14,7 +14,7 @@ import RevealObserver from "@/components/RevealObserver";
 import { site } from "@/config/site";
 
 const description =
-  "킨더 · Grade 1부터 국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 사고력 수학 레벨테스트까지. 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 수업 · 전국 화상 수업.";
+  "킨더 · Grade 1부터 국제학교 수학 · 물리 · 과학, AP · IB · IGCSE, 사고력 수학 레벨테스트까지. 미국 위스콘신 대학교 물리학과 출신 원장이 운영하며, 검증된 선생님이 방문 또는 화상으로 1:1 수업합니다. 강남 · 서초 · 송파 방문 수업 · 전국 화상 수업.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
