@@ -3,7 +3,7 @@ import { programs } from "@/content/programs";
 import { formatRange } from "@/config/site";
 import PageHero from "@/components/PageHero";
 import SectionTitle from "@/components/SectionTitle";
-import ProgramCard from "@/components/ProgramCard";
+import ProgramIndex from "@/components/ProgramIndex";
 import CtaBanner from "@/components/CtaBanner";
 
 export const metadata = pageMeta({
@@ -33,14 +33,9 @@ export default function ProgramsPage() {
 
       <section className="section">
         <div className="container-x">
-          <ul className="grid gap-5 sm:grid-cols-2">
-            {programs.map((p) => (
-              <li key={p.slug} className="reveal">
-                <ProgramCard program={p} headingLevel="h2" />
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-ink">
+          <h2 className="sr-only">프로그램 목록</h2>
+          <ProgramIndex programs={programs} />
+          <p className="mt-6 text-sm text-muted">
             시간당 수업료: US 커리큘럼 · 확장 · 레벨테스트 {formatRange("us")} / AP · IB · IGCSE {formatRange("apibigcse")}
           </p>
         </div>
@@ -49,9 +44,9 @@ export default function ProgramsPage() {
       <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Which Track?" title="어떤 트랙이 맞을까요?" />
-          <dl className="mt-10 divide-y divide-gold/30 border-y border-gold/30">
+          <dl className="mt-10 border-t-2 border-navy">
             {guide.map((g) => (
-              <div key={g.q} className="flex flex-col gap-1 py-5 md:flex-row md:items-center md:justify-between">
+              <div key={g.q} className="rule-b flex flex-col gap-1 py-5 md:flex-row md:items-center md:justify-between">
                 <dt className="text-ink">{g.q}</dt>
                 <dd className="font-serif font-bold text-navy">{g.a}</dd>
               </div>

@@ -1,4 +1,3 @@
-import { Globe2 } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/config/site";
 import PageHero from "@/components/PageHero";
@@ -62,29 +61,26 @@ export default function AreasPage() {
 
       <section className="section">
         <div className="container-x grid items-start gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <div className="space-y-6">
-            <div className="card p-6 md:p-7">
+          <div className="space-y-8">
+            <div className="border-t-2 border-navy pt-5 pb-4">
               <p className="eyebrow">Now</p>
               <h2 className="mt-2 text-xl font-bold text-navy">지금 방문 수업</h2>
               <Chips items={now} variant="now" />
               <p className="mt-4 text-[15px] text-muted">주요 동네: {nowDetail.join(" · ")}</p>
             </div>
-            <div className="card p-6 md:p-7">
+            <div className="border-t-2 border-navy pt-5 pb-4">
               <p className="eyebrow">Coming Next</p>
               <h2 className="mt-2 text-xl font-bold text-navy">확장 예정 — 서울 전역</h2>
               <Chips items={[...next, "등"]} variant="next" />
             </div>
-            <div className="card p-6 md:p-7">
+            <div className="border-t-2 border-navy pt-5 pb-4">
               <p className="eyebrow">Later</p>
               <h2 className="mt-2 text-xl font-bold text-navy">확장 예정 — 수도권</h2>
               <Chips items={[...later, "등"]} variant="later" />
             </div>
-            <div className="card p-6 md:p-7">
+            <div className="border-t-2 border-navy pt-5 pb-4">
               <p className="eyebrow">Online</p>
-              <h2 className="mt-2 flex items-center gap-2 text-xl font-bold text-navy">
-                <Globe2 aria-hidden="true" className="size-5 text-crimson" />
-                화상 수업
-              </h2>
+              <h2 className="mt-2 text-xl font-bold text-navy">화상 수업</h2>
               <Chips items={online} variant="online" />
               <p className="mt-4 text-[15px] text-muted">
                 디지털 필기 화면과 녹화 복습(동의 시)을 활용해 방문과 같은 밀도로 진행합니다.

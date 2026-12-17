@@ -1,4 +1,3 @@
-import { Info } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/config/site";
 import PageHero from "@/components/PageHero";
@@ -34,10 +33,10 @@ export default function PricingPage() {
       <section className="section bg-parchment">
         <div className="container-x">
           <SectionTitle eyebrow="Good to Know" title="함께 확인해 주세요" />
-          <ul className="mt-10 grid gap-3 md:grid-cols-2">
+          <ul className="mt-10 border-t-2 border-navy">
             {site.pricing.notes.map((n) => (
-              <li key={n} className="card flex items-start gap-3 p-5">
-                <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-gold-dark" />
+              <li key={n} className="rule-b flex gap-4 py-4 text-ink">
+                <span aria-hidden="true" className="mt-[0.75em] h-px w-4 shrink-0 bg-gold" />
                 <span>{n}</span>
               </li>
             ))}

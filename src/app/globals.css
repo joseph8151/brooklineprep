@@ -42,7 +42,6 @@
   --font-display: "Cormorant Garamond", "Noto Serif KR Subset", "Noto Serif KR", Georgia, serif;
 
   --radius-btn: 6px;
-  --gold-grad: linear-gradient(135deg, #f3e2ad 0%, #c5a35a 45%, #9c7a35 100%);
 }
 
 @layer base {
@@ -103,120 +102,73 @@
     @apply block h-[2px] w-12 bg-gold;
   }
 
+  /* 버튼 — 평평하고 단정하게 (그라데이션 · 반짝임 없음) */
   .btn-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-6 py-3 text-[15px] font-semibold transition-colors bg-navy text-white hover:bg-navy-light;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] bg-navy px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-navy-light;
   }
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-6 py-3 text-[15px] font-semibold transition-colors border border-gold text-navy hover:bg-cream;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] border border-navy/25 bg-transparent px-6 py-3 text-[15px] font-semibold text-navy transition-colors hover:border-navy;
   }
   /* 어두운 배경 위 버튼 */
   .btn-on-dark {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-6 py-3 text-[15px] font-semibold text-navy;
-    background: var(--gold-grad);
-    box-shadow: 0 10px 30px -12px rgba(197, 163, 90, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] bg-gold px-6 py-3 text-[15px] font-semibold text-navy transition-colors hover:bg-gold-light;
   }
   .btn-outline-on-dark {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-6 py-3 text-[15px] font-semibold transition-colors border border-gold text-gold-light hover:bg-white/5;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] border border-white/30 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-gold-light hover:text-gold-light;
   }
 
-  /* 버튼 반짝임 */
-  .btn-primary,
-  .btn-on-dark {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
+  /* 밑줄 텍스트 링크 */
+  .text-link {
+    @apply inline-flex items-center gap-1 text-[15px] font-semibold text-navy underline decoration-gold decoration-1 underline-offset-[6px] transition-colors hover:text-crimson;
   }
-  .btn-primary::after,
-  .btn-on-dark::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.7s ease;
-    pointer-events: none;
-  }
-  .btn-primary:hover::after,
-  .btn-on-dark:hover::after {
-    transform: translateX(120%);
+  .text-link-dark {
+    @apply inline-flex items-center gap-1 text-[15px] font-semibold text-white underline decoration-gold-light/60 decoration-1 underline-offset-[6px] transition-colors hover:text-gold-light;
   }
 
-  .text-gold-grad {
-    background: var(--gold-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* 얇은 괘선 */
+  .rule-t {
+    border-top: 1px solid color-mix(in srgb, var(--color-navy) 14%, transparent);
+  }
+  .rule-b {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 14%, transparent);
+  }
+  .rule-t-dark {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
 
-  /* 프렙스쿨 건축에서 가져온 아치 프레임 */
-  .arch {
-    border-radius: 999px 999px 28px 28px;
-  }
-
-  /* 어두운 카드 + 골드 엣지 */
-  .card-dark {
-    @apply relative rounded-2xl text-white transition-transform duration-300;
-    border: 1px solid transparent;
-    background:
-      linear-gradient(160deg, #13284d, #0d1d3a) padding-box,
-      linear-gradient(140deg, rgba(236, 210, 144, 0.55), rgba(197, 163, 90, 0.08) 45%, rgba(197, 163, 90, 0.4)) border-box;
-  }
-  .card-dark:hover {
-    transform: translateY(-4px);
-    background:
-      linear-gradient(160deg, #17305c, #0f2245) padding-box,
-      var(--gold-grad) border-box;
-    box-shadow: 0 24px 60px -30px rgba(197, 163, 90, 0.6);
-  }
-
-  /* 큰 외곽선 글자 (에디토리얼 장식) */
-  .outline-word {
-    font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 0.85;
-    color: transparent;
-    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-gold) 55%, transparent);
-    letter-spacing: -0.02em;
-    user-select: none;
+  /* 본문용 소제목 라벨 (작은 대문자) */
+  .label {
+    @apply text-[12px] font-semibold tracking-[0.14em] text-muted uppercase;
   }
 
   .card {
-    @apply rounded-2xl border border-gold/25 bg-white shadow-[0_1px_2px_rgba(11,26,51,0.04),0_8px_24px_-16px_rgba(11,26,51,0.18)];
+    @apply rounded-[6px] border border-navy/12 bg-white;
+  }
+  /* 네이비 위의 단정한 카드 */
+  .card-dark {
+    @apply relative rounded-[6px] border border-white/12 bg-white/[0.03] text-white transition-colors;
+  }
+  a.card-dark:hover,
+  .card-dark:hover {
+    @apply border-gold/60;
   }
 
-  /* 하위 페이지 히어로 — 밝은 크림 톤 + 부드러운 원형 장식 */
+  /* 하위 페이지 히어로 — 단색 아이보리 + 괘선 */
   .light-panel {
-    @apply relative isolate overflow-hidden;
-    background:
-      radial-gradient(60% 80% at 100% 0%, var(--color-sky) 0%, transparent 60%),
-      radial-gradient(50% 70% at 0% 100%, var(--color-butter) 0%, transparent 65%),
-      var(--color-ivory);
-  }
-  .light-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(color-mix(in srgb, var(--color-gold) 35%, transparent) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(100deg, transparent 45%, #000 85%);
-    pointer-events: none;
-    z-index: -1;
+    @apply relative isolate overflow-hidden bg-ivory;
   }
 
   /* 네이비 그라데이션 + 골드 이중 테두리 + B 워터마크 */
   .navy-panel {
     @apply relative isolate overflow-hidden text-white;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      radial-gradient(70% 90% at 90% 0%, rgba(197, 163, 90, 0.16) 0%, transparent 55%),
-      radial-gradient(120% 120% at 85% 0%, var(--color-navy-light) 0%, var(--color-navy) 60%);
+    background: linear-gradient(180deg, var(--color-navy) 0%, #0d1f3d 100%);
   }
   .navy-panel::before {
     content: "";
     position: absolute;
     inset: 14px;
-    border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
-    outline: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--color-gold) 14%, transparent);
     outline-offset: 5px;
     pointer-events: none;
     z-index: -1;
@@ -231,7 +183,7 @@
     font-size: clamp(16rem, 45vw, 34rem);
     line-height: 1;
     color: var(--color-gold);
-    opacity: 0.07;
+    opacity: 0.045;
     pointer-events: none;
     z-index: -1;
   }
@@ -240,7 +192,7 @@
     @apply w-full border-collapse text-left text-[14px] md:text-[15px];
   }
   .data-table thead th {
-    @apply bg-navy px-4 py-3 font-semibold whitespace-nowrap text-white;
+    @apply bg-navy px-4 py-3 text-[13px] font-semibold tracking-[0.04em] whitespace-nowrap text-white;
     border-bottom: 2px solid var(--color-gold);
   }
   .data-table tbody td,
@@ -252,10 +204,10 @@
   }
 
   .tag {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+    @apply inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 text-[11px] font-semibold tracking-[0.08em] uppercase;
   }
   .chip {
-    @apply inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-medium;
+    @apply inline-flex items-center rounded-[4px] border px-3.5 py-1.5 text-sm font-medium;
   }
 
   .prose-ko p + p {
@@ -273,23 +225,6 @@
   .js-reveal .reveal:not(.is-visible) {
     opacity: 0;
     transform: translateY(18px);
-  }
-}
-
-/* 과목 마퀴 */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 48s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
   }
 }
 

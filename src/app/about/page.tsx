@@ -1,4 +1,3 @@
-import { Award, ClipboardCheck, Eye, HeartHandshake, MessagesSquare, Presentation, Target, UserRound } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import SectionTitle from "@/components/SectionTitle";
@@ -13,16 +12,16 @@ export const metadata = pageMeta({
 });
 
 const values = [
-  { en: "Expertise", ko: "전문성", body: "과목과 커리큘럼을 깊이 이해하는 선생님만 수업합니다.", icon: Award },
-  { en: "Care", ko: "세심함", body: "학생의 성향과 학교 생활까지 살피며 수업을 설계합니다.", icon: HeartHandshake },
-  { en: "Transparency", ko: "투명함", body: "수업료 기준과 학습 진행 상황을 숨김없이 공유합니다.", icon: Eye },
-  { en: "Results", ko: "결과", body: "목표에서 거꾸로 계획하고, 매달 진행 상황을 점검합니다.", icon: Target },
+  { en: "Expertise", ko: "전문성", body: "과목과 커리큘럼을 깊이 이해하는 선생님만 수업합니다." },
+  { en: "Care", ko: "세심함", body: "학생의 성향과 학교 생활까지 살피며 수업을 설계합니다." },
+  { en: "Transparency", ko: "투명함", body: "수업료 기준과 학습 진행 상황을 숨김없이 공유합니다." },
+  { en: "Results", ko: "결과", body: "목표에서 거꾸로 계획하고, 매달 진행 상황을 점검합니다." },
 ];
 
 const vetting = [
-  { step: "서류", detail: "학력 · 성적 · 경력", body: "전공과 학업 배경, 해당 과정 지도 경험을 확인합니다.", icon: ClipboardCheck },
-  { step: "인터뷰", detail: "교육 철학 · 소통", body: "학생 · 학부모님과의 소통 방식과 교육 철학을 확인합니다.", icon: MessagesSquare },
-  { step: "시범수업", detail: "설명력 · 정확성", body: "실제 수업처럼 설명하게 하여 개념의 정확성과 전달력을 평가합니다.", icon: Presentation },
+  { step: "서류", detail: "학력 · 성적 · 경력", body: "전공과 학업 배경, 해당 과정 지도 경험을 확인합니다." },
+  { step: "인터뷰", detail: "교육 철학 · 소통", body: "학생 · 학부모님과의 소통 방식과 교육 철학을 확인합니다." },
+  { step: "시범수업", detail: "설명력 · 정확성", body: "실제 수업처럼 설명하게 하여 개념의 정확성과 전달력을 평가합니다." },
 ];
 
 const grades = [
@@ -50,17 +49,17 @@ export default function AboutPage() {
       />
 
       <section className="section">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <SectionTitle eyebrow="Our Story" title="왜 브룩라인 프렙인가요" />
-          <div className="prose-ko text-[16px] md:text-[17px]">
+          <div className="prose-ko text-[16px] leading-[1.9] md:text-[17px]">
             <p>
               국제학교와 해외 커리큘럼 학생은 늘고 있지만, 영어로 진행되는 미국식 수학 · 과학이나 AP · IB · IGCSE를
               제대로 가르칠 수 있는 선생님은 여전히 찾기 어렵습니다.
             </p>
             <p>
               브룩라인 프렙은 <strong className="font-semibold text-navy">검증 · 매칭 · 관리</strong>가 갖춰진 프리미엄
-              튜터링으로 이 고민을 해결합니다. Grade 1부터 AP까지, 아이의 과정과 목표에 맞는 선생님을 연결하고 끝까지
-              함께합니다.
+              튜터링으로 이 고민을 해결합니다. 킨더의 첫 수학부터 AP까지, 아이의 과정과 목표에 맞는 선생님을 연결하고
+              매달 진행 상황을 확인합니다.
             </p>
           </div>
         </div>
@@ -68,43 +67,39 @@ export default function AboutPage() {
 
       <section className="section bg-parchment">
         <div className="container-x">
-          <SectionTitle eyebrow="Core Values" title="네 가지 약속" align="center" />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionTitle eyebrow="Core Values" title="네 가지 약속" />
+          <dl className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
-              <li key={v.en} className="card reveal p-6 md:p-7">
-                <v.icon aria-hidden="true" className="size-7 text-gold-dark" />
-                <p className="mt-5 font-display text-xl font-semibold text-crimson">{v.en}</p>
-                <h3 className="mt-1 text-lg font-bold text-navy">{v.ko}</h3>
-                <p className="mt-2 text-[15px] text-muted">{v.body}</p>
-              </li>
+              <div key={v.en} className="reveal border-t-2 border-navy pt-5 pb-8">
+                <dt>
+                  <span className="font-display text-[20px] font-semibold text-crimson italic">{v.en}</span>
+                  <span className="mt-1 block text-[17px] font-bold text-navy">{v.ko}</span>
+                </dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-ink">{v.body}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
       <section className="section">
-        <div className="container-x">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <SectionTitle
             eyebrow="Tutor Vetting"
             title="강사 검증 3단계"
             description="세 단계를 모두 통과한 선생님만 브룩라인 프렙에서 수업합니다."
           />
-          <ol className="mt-12 grid gap-5 md:grid-cols-3">
+          <ol className="border-t-2 border-navy">
             {vetting.map((v, i) => (
-              <li key={v.step} className="card reveal relative overflow-hidden p-6 pt-7 md:p-7 md:pt-8">
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-navy" />
-                <div className="flex items-center justify-between">
-                  <span aria-hidden="true" className="font-display text-4xl font-semibold text-gold">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <v.icon aria-hidden="true" className="size-7 text-navy" />
+              <li key={v.step} className="reveal rule-b grid gap-2 py-6 sm:grid-cols-[150px_1fr] sm:gap-6">
+                <div>
+                  <span className="label">Step {i + 1}</span>
+                  <h3 className="mt-1 text-[19px] font-bold text-navy">{v.step}</h3>
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-navy">
-                  <span className="sr-only">{i + 1}단계 </span>
-                  {v.step}
-                </h3>
-                <p className="mt-1 text-sm font-semibold text-crimson">{v.detail}</p>
-                <p className="mt-3 text-[15px] text-muted">{v.body}</p>
+                <div>
+                  <p className="text-sm font-semibold text-crimson">{v.detail}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink">{v.body}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -116,48 +111,40 @@ export default function AboutPage() {
           <SectionTitle
             eyebrow="Tutor Levels"
             title="선생님 등급"
-            description="모든 등급은 동일한 3단계 검증을 통과합니다. 등급은 지도 경력과 전문 영역에 따라 나뉘며, 수업료에 반영됩니다."
+            description="모든 등급은 같은 3단계 검증을 통과합니다. 등급은 지도 경력과 전문 영역에 따라 나뉘며, 수업료에 반영됩니다."
           />
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
-            {grades.map((g, i) => (
-              <li key={g.name} className="card reveal p-6 md:p-7">
-                <p aria-hidden="true" className="text-gold-dark">
-                  {"◆".repeat(i + 1)}
-                  <span className="text-gold/40">{"◇".repeat(2 - i)}</span>
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-semibold text-navy">{g.name}</h3>
-                <p className="mt-3 text-[15px] text-muted">{g.body}</p>
+          <dl className="mt-12 grid gap-x-10 md:grid-cols-3">
+            {grades.map((g) => (
+              <div key={g.name} className="reveal border-t-2 border-navy pt-5 pb-8">
+                <dt className="font-display text-[26px] font-semibold text-navy">{g.name}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-ink">{g.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <SectionTitle
+            eyebrow="Dedicated Manager"
+            title="한 명의 매니저가 끝까지"
+            description="일정 · 문의 · 피드백을 한 명의 매니저가 끝까지 책임집니다. 선생님 매칭부터 일정 변경, 월간 리포트, 선생님 교체까지 한 창구에서 해결하실 수 있습니다."
+          />
+          <ul className="border-t-2 border-navy">
+            {["수업 일정 조율 · 변경", "학습 상황 피드백 · 월간 리포트 전달", "선생님 교체 · 추가 과목 상담"].map((t) => (
+              <li key={t} className="rule-b flex gap-4 py-4 text-ink">
+                <span aria-hidden="true" className="mt-[0.75em] h-px w-4 shrink-0 bg-gold" />
+                {t}
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <SectionTitle eyebrow="Dedicated Manager" title="전담 매니저가 끝까지 책임집니다" />
-            <p className="mt-6 text-[16px] md:text-[17px]">
-              일정 · 문의 · 피드백을 한 명의 매니저가 끝까지 책임집니다. 선생님 매칭부터 수업 일정 변경, 월간 리포트
-              전달, 선생님 교체까지 한 창구에서 해결하실 수 있습니다.
-            </p>
-          </div>
-          <div className="card flex items-center gap-5 bg-cream p-7">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-gold bg-white">
-              <UserRound aria-hidden="true" className="size-8 text-navy" />
-            </span>
-            <ul className="space-y-1.5 text-[15px] text-ink">
-              <li>· 수업 일정 조율 · 변경</li>
-              <li>· 학습 상황 피드백 · 월간 리포트</li>
-              <li>· 선생님 교체 · 추가 과목 상담</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
       <section className="section bg-parchment">
         <div className="container-x">
-          <SectionTitle eyebrow="Why Brookline" title="브룩라인 프렙의 관리 시스템" align="center" />
+          <SectionTitle eyebrow="How We Manage" title="브룩라인 프렙의 관리 방식" />
           <div className="mt-12">
             <WhyGrid />
           </div>

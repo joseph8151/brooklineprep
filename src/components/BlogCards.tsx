@@ -1,40 +1,33 @@
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { activeBlogs } from "@/config/site";
 
-/** 네이버 블로그 카드 — URL이 비어 있는 블로그는 표시하지 않음 */
+/** 네이버 블로그 목록 — URL이 비어 있는 블로그는 표시하지 않음 */
 export default function BlogCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
   const blogs = activeBlogs();
   const H = headingLevel;
   if (blogs.length === 0) {
     return (
-      <p className="card p-6 text-center text-muted">
+      <p className="border-t-2 border-navy pt-6 text-muted">
         학습 정보 블로그는 곧 연결됩니다. 궁금한 점은 전화 · 문자로 편하게 문의해 주세요.
       </p>
     );
   }
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {blogs.map((blog, i) => (
-        <li key={blog.name}>
+    <ul className="border-t-2 border-navy">
+      {blogs.map((blog) => (
+        <li key={blog.name} className="rule-b">
           <a
             href={blog.url}
             target="_blank"
             rel="noopener"
-            className="card group flex h-full flex-col p-6 transition-colors hover:border-gold"
+            className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 transition-colors hover:bg-parchment md:grid-cols-[1fr_1.3fr_auto] md:px-4"
           >
-            <div className="flex items-center justify-between">
-              <BookOpen aria-hidden="true" className="size-6 text-gold-dark" />
-              <span aria-hidden="true" className="font-display text-sm tracking-widest text-muted">
-                BLOG {String(i + 1).padStart(2, "0")}
-              </span>
-            </div>
-            <H className="mt-5 text-lg font-bold text-navy">{blog.name}</H>
-            <p className="mt-2 flex-1 text-[15px] text-muted">{blog.description}</p>
-            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy">
-              네이버 블로그에서 보기
-              <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              <span className="sr-only">(새 창)</span>
-            </span>
+            <H className="text-[17px] font-bold text-navy">{blog.name}</H>
+            <ArrowUpRight aria-hidden="true" className="size-5 text-navy md:order-last" />
+            <p className="col-span-2 text-[15px] text-muted md:col-span-1">
+              {blog.description}
+              <span className="sr-only"> (네이버 블로그, 새 창)</span>
+            </p>
           </a>
         </li>
       ))}

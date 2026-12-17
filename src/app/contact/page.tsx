@@ -1,4 +1,3 @@
-import { CheckSquare, Clock } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/config/site";
 import PageHero from "@/components/PageHero";
@@ -49,9 +48,8 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="card bg-cream p-6 md:p-8">
-            <h2 className="flex items-center gap-2 text-xl font-bold text-navy">
-              <Clock aria-hidden="true" className="size-5 text-gold-dark" />
+          <div className="rounded-[6px] border border-navy/12 bg-parchment p-6 md:p-8">
+            <h2 className="text-xl font-bold text-navy">
               상담 시간
             </h2>
             <dl className="mt-5 space-y-3">
@@ -76,14 +74,14 @@ export default function ContactPage() {
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <div>
             <SectionTitle eyebrow="Helpful Details" title="문자로 남겨주시면 좋은 정보" />
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {checklist.map((c) => (
-                <li key={c} className="card flex items-center gap-3 p-4">
-                  <CheckSquare aria-hidden="true" className="size-5 shrink-0 text-gold-dark" />
+            <ol className="mt-8 grid border-t-2 border-navy sm:grid-cols-2 sm:gap-x-8">
+              {checklist.map((c, i) => (
+                <li key={c} className="rule-b flex items-baseline gap-3 py-4 text-ink">
+                  <span className="font-display text-[17px] font-semibold text-gold-dark">{i + 1}.</span>
                   {c}
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
           <div>
             <SectionTitle eyebrow="SMS Template" title="문자 기본 양식" />
