@@ -12,7 +12,7 @@ Next.js(App Router) + TypeScript + Tailwind CSS로 만든 **정적 사이트**�
 
 | # | 항목 | 위치 (`src/config/site.ts`) | 비어 있을 때 동작 |
 |---|---|---|---|
-| 1 | **대표 휴대폰 번호** | `phone: "010-0000-0000"` | 플레이스홀더 번호가 보임 → **배포 전 반드시 변경** |
+| 1 | **대표 휴대폰 번호** | `phone: "010-9141-2357"` | ✅ 입력 완료 |
 | 2 | **도메인** | `domain: "https://www.example.com"` (끝에 `/` 없이) | canonical · OG · sitemap · robots가 example.com을 가리킴 → **배포 전 반드시 변경** |
 | 3 | **네이버 블로그 URL (5개)** | `blogs[].url` | URL이 빈 블로그는 카드 · 푸터 링크에서 자동으로 숨김. 모두 비면 홈의 블로그 섹션도 숨김 |
 | 4 | **사업자 정보** | `business.name / ceo / regNo / address` | 모두 비어 있으면 푸터에 표시하지 않음 |

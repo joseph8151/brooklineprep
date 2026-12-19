@@ -46,7 +46,7 @@ export const site = {
 
   domain: "https://www.example.com", // TODO: 실제 도메인 (끝에 / 없이)
 
-  phone: "010-0000-0000", // TODO: 대표 휴대폰 번호
+  phone: "010-9141-2357", // 대표 휴대폰 번호
 
   hours: {
     call: "10:00–21:00",
